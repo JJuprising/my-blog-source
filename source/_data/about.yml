@@ -1,0 +1,148 @@
+- class_name: 关于页
+  subtitle: 蓝天白云,花草树木✨
+  avatarImg: ../images/profile_image.jpg
+  avatarSkills:
+    left:
+      - 🤖️ 新鲜科技爱好者
+      - 🔍 分享与热心帮助
+      - 🧱 团队小组发动机 
+      - 🚶‍♂️ 脚踏实地行动派
+    right:
+      - 脑电信号处理 💻
+      - 物联网通信 🌐
+      - 脑机智能交互系统 🎧
+      - AI+机器人 🤖 
+  name: 陈永健
+  description: "是一名 软件工程学生、一腔热血的学习者\n我目前正在寻求研究实习和未来的研究小组。如果您认为我是合适的人选，请随时与我联系：chenyongjian@m.scnu.edu.cn"
+  aboutsiteTips:
+    tips: 追求
+    title1: 源于
+    title2: 热爱而去 感受
+    word:
+      - 学习
+      - 生活
+      - 程序
+      - 体验
+  helloAbout: Hello there!
+  skillsTips:
+    tips: 技能
+    title: 开启创造力
+  careers:
+    tips: 生涯
+    title: 无限进步
+    list:
+      - desc: EDU,软件工程专业
+        color: "#357ef5"
+    img: https://bu.dusays.com/2023/04/21/644287166329b.png
+  statistic:
+    link: /archives
+    text: 文章隧道
+    cover: https://bu.dusays.com/2023/05/01/644f4b037b930.jpg
+  map:
+    title: 我现在住在
+    StrengthenTitle: 中国，广州市
+    background: https://pic.baike.soso.com/p/20140626/20140626204132-995084990.jpg
+    backgroundDark: https://pic.baike.soso.com/p/20140626/20140626204132-995084990.jpg
+  selfInfo:
+    selfInfoTips1: 生于
+    selfInfoContentYear: 2002
+    selfInfoTips2: 华南师范大学
+    selfInfoContent2: 软件工程
+    selfInfoTips3: 现在职业
+    selfInfoContent3: 大三学生👨‍🎓
+  personalities:
+    author_name: 调停者
+    personality_type: INFP-A
+    photo_url: ../images/myself.jpg
+    personality_img: https://tiermaker.com/images/templates/infp-fictional-characters-list-60-characters-761715/7617151610914840.png
+    name_url: https://www.16personalities.com/ch/infp-%E4%BA%BA%E6%A0%BC
+  maxim:
+    maxim_tips: 座右铭
+    maxim_top: 生活明朗，
+    maxim_bottom: 万物可爱。
+  buff:
+    buff_tips: 特长
+    buff_top: 总是灵感一显的  
+    buff_bottom: 爱打点篮球
+  game:
+    game_tips: 爱好游戏
+    game_title: 英雄联盟
+    game_uid: "UID: 未透露"
+    game_bg: https://th.bing.com/th/id/R.a676fac73d9c3dcdcd8f1cd3b776bf28?rik=Vfp9y2jmgSLY6g&riu=http%3a%2f%2fpuui.qpic.cn%2fvpic_cover%2fg0870dobk1u%2fg0870dobk1u_hz.jpg%2f1280&ehk=pm8x9kFhhJIg6kr7HosSyMW4idxbXwOkgMAbwu5qDnk%3d&risl=&pid=ImgRaw&r=0
+  comic:
+    comic_tips: 爱好影视
+    comic_title: 电影/番剧
+    comic_list:
+      - name: 三体
+        href: 
+        cover: https://www.4k-av.com/tv/000069-three-body-s01e01/poster.jpg
+      - name: 进击的巨人
+        href: 
+        cover: https://th.bing.com/th/id/R.eb085a051bb3c20fb67d02221ed942be?rik=jYAVVR%2bLRrlyfQ&riu=http%3a%2f%2fwww.kulemi.com%2fdl%2fproject%2fphoto%2f20201208%2f2020120810525068431225.jpg&ehk=WCpzb5fRuAi0cc2tZAtPEVdu3JupM%2bPOApxW2OVdy5s%3d&risl=&pid=ImgRaw&r=0
+      - name: 机器学习
+        href: https://www.bilibili.com/video/BV1Pa411X76s/?spm_id_from=333.337.search-card.all.click
+        cover: https://pic4.zhimg.com/v2-f7a5233abd751748d2dd086f398b768f_r.jpg
+      - name: 三国
+        href: 
+        cover: https://th.bing.com/th/id/R.841afe95e897dd21fd16db2d8bf25585?rik=VTU%2fU8vnrd0fgg&riu=http%3a%2f%2fpuui.qpic.cn%2fvcover_vt_pic%2f0%2fceusrubximxm0g81534834778%2f0&ehk=i6EylemnTldCh6UDS5GQvN5skjhp0%2bTGCRhNvF6KF%2bw%3d&risl=&pid=ImgRaw&r=0
+      - name: 双城之战
+        href: 
+        cover: https://img.win3000.com/m00/c3/91/5d6742992003f3dcf31afe510132a773.jpg
+  like: 
+    like_tips: 关注偏好
+    like_title: 人工智能
+    like_bg: https://0xzx.com/wp-content/uploads/2024/05/kripto-ai-009-1.jpg
+    like_bottom: 机器学习，深度学习，物联网
+  music:
+    music_tips: 音乐偏好
+    music_title: 华语流行,电子音乐
+    music_bg: https://th.bing.com/th/id/R.c412c7eedc710e1eba6406e92c3b873c?rik=S2WY7%2fjn290Riw&riu=http%3a%2f%2fi0.hdslb.com%2fbfs%2farchive%2fe0b294f5713355744a2e0d7002bfb98be0fc4547.jpg&ehk=5DV4IqDb5AtR7aJ%2ftmgPvIid1TugAgbMc9TQaZrFU74%3d&risl=&pid=ImgRaw&r=0
+    music_link: /music
+  # reward_list:
+  #   - name: 海阔蓝
+  #     amount: 8.8
+  #     datatime: 2023-03-28
+  #   - name: LK66
+  #     amount: 66.6
+  #     datatime: 2023-03-24
+  #   - name: 张时貳
+  #     amount: 6.6
+  #     datatime: 2023-01-22
+  #   - name: ZeroAf
+  #     amount: 9.9
+  #     datatime: 2022-12-14
+  #   - name: LuckyWangXi
+  #     amount: 6.6
+  #     datatime: 2022-12-14
+  #   - name: 刀中日月长
+  #     amount: 10
+  #     datatime: 2022-11-16
+  #   - name: 鹿啵包
+  #     amount: 10
+  #     datatime: 2022-11-08
+  #   - name: 疾速k
+  #     amount: 50
+  #     datatime: 2022-09-20
+  #   - name: 伴舟先生大霖子
+  #     amount: 4.03
+  #     datatime: 2022-10-27
+  #     suffix: 贝壳
+  #   - name: Magica_0x0
+  #     amount: 3.36
+  #     datatime: 2022-10-07
+  #     suffix: 贝壳
+  #   - name: 名字就是要短像这样
+  #     amount: 3.36
+  #     datatime: 2022-08-25
+  #     suffix: 贝壳
+  #   - name: Leviathan520
+  #     amount: 1.34
+  #     datatime: 2022-08-23
+  #     suffix: 贝壳
+  #   - name: 托马斯
+  #     amount: 10
+  #     datatime: 2022-08-19
+  #   - name: 哇是猫猫欸
+  #     amount: 1.34
+  #     datatime: 2022-08-19
+  #     suffix: 贝壳

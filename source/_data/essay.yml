@@ -1,0 +1,11 @@
+- title: 小小想法
+  subTitle: JJ的日常生活
+  tips: 随时随地，分享生活
+  buttonText: 关于我
+  buttonLink: /about/
+  limit: 30
+  home_essay: true
+  top_background: /images/top_img.png
+  essay_list:
+    - content: 等到真正大段空闲时间又有一个中期目标约束时，才能够静下心去学东西，那些曾不那么喜欢的算法和深度学习渐渐可爱了起来...
+      date: 2024/06/16

@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merry Christmas 鱼鱼宝</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background-color: #050510;
+            color: #ffffff;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+        #canvas-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+        #ui-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 10;
+            pointer-events: none; /* Let clicks pass through to canvas */
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 20px;
+        }
+        .glass-panel {
+            background: rgba(10, 20, 40, 0.65);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(100, 200, 255, 0.3);
+            border-radius: 20px;
+            padding: 24px;
+            max-width: 420px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+            animation: fadeIn 2s ease-out;
+            pointer-events: auto;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .hud-text {
+            font-family: 'Courier New', monospace;
+            color: #60a5fa;
+            font-size: 12px;
+            opacity: 0.8;
+            text-shadow: 0 0 5px rgba(96, 165, 250, 0.5);
+        }
+        .romance-text {
+            font-family: 'Georgia', serif;
+            line-height: 1.8;
+            color: #e0e7ff;
+        }
+        .highlight {
+            color: #f472b6; /* Pink-400 */
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(244, 114, 182, 0.4);
+        }
+        .tech-term {
+            color: #60a5fa;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            background: rgba(96, 165, 250, 0.1);
+            padding: 0 4px;
+            border-radius: 4px;
+        }
+        .close-btn {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+            border: none;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 28px;
+            cursor: pointer;
+            transition: color 0.3s, transform 0.2s;
+            z-index: 20;
+            border-radius: 50%;
+        }
+        .close-btn:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        .close-btn:active {
+            transform: scale(0.9);
+        }
+        #reopen-btn {
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            background: rgba(10, 20, 40, 0.65);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(100, 200, 255, 0.3);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            z-index: 20;
+            pointer-events: auto;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            opacity: 0; 
+            transform: scale(0.5);
+            pointer-events: none;
+        }
+        #reopen-btn.visible {
+            opacity: 1;
+            transform: scale(1);
+            pointer-events: auto;
+        }
+        #reopen-btn:hover {
+            transform: scale(1.1);
+            background: rgba(30, 40, 70, 0.8);
+        }
+    </style>
+</head>
+<body>
+
+    <div id="canvas-container">
+        <canvas id="treeCanvas"></canvas>
+    </div>
+
+    <div id="ui-layer">
+        <!-- Top Left: System Status -->
+        <div class="hud-text p-4">
+            <div>SYSTEM: MoCap_Link_Established</div>
+            <div>TARGET: YUYUBAO (鱼鱼宝)</div>
+            <div>MODE: SIM_TO_REAL_LOVE</div>
+            <div id="fps-counter">SYNC_RATE: 100%</div>
+        </div>
+
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-center w-full px-4"></div>
+
+        <!-- Reopen Button (Initially Hidden) -->
+        <button id="reopen-btn" onclick="toggleCard(true)">💌</button>
+
+        <!-- Bottom: The Message Card -->
+        <div class="w-full flex justify-center mb-10" id="card-container">
+            <div class="glass-panel text-center relative">
+                <button class="close-btn" onclick="toggleCard(false)" aria-label="Close">×</button>
+                <h1 class="text-3xl font-bold mb-3 text-transparent bg-clip-text bg-gradient-to-r from-blue-300 via-purple-300 to-pink-300">
+                    Merry Christmas
+                </h1>
+                <h2 class="text-lg text-blue-100 mb-5 tracking-wider">— To 鱼鱼宝 —</h2>
+                
+                <div class="romance-text text-sm mb-5 text-left pl-2">
+                    <p>在这个充满噪声的物理世界里，<br>
+                    你是我唯一的 <span class="tech-term">Ground Truth</span>（真值）。</p>
+                    
+                    <p class="mt-3">
+                    我想做你最忠实的 Agent，<br>
+                    像捕捉动作数据一样，<br>
+                    捕捉你挥拍时的飒爽和健身时的坚持。
+                    </p>
+
+                    <p class="mt-3">
+                    无论是在 <span class="tech-term">Simulation</span> 还是 <span class="tech-term">Real World</span>，<br>
+                    只要你在，我就拥有最高的 <span class="tech-term">Reward</span>。
+                    </p>
+                </div>
+
+                <div class="text-xs text-gray-400 font-mono mt-4 border-t border-gray-600 pt-3">
+                    > Detecting User Input...<br>
+                    > 点击屏幕，捕捉我们的心动样本 ❤️
+                </div>
+            </div>
+        </div>
+    </div>
+
+<script>
+    const canvas = document.getElementById('treeCanvas');
+    const ctx = canvas.getContext('2d');
+
+    let width, height;
+    let particles = [];
+    let ornaments = [];
+    let hearts = [];
+    let mouse = { x: 0, y: 0 };
+    let rotation = 0;
+
+    // Configuration
+    const TREE_HEIGHT = 550;
+    const TREE_WIDTH = 280;
+    const PARTICLE_COUNT = 1000;
+    
+    // MoCap Pairs: Human action + Robot imitation
+    const MOCAP_PAIRS = [
+        { human: '💃', robot: '🤖' }, // Dancing
+        { human: '🏸', robot: '🦾' }, // Badminton & Arm
+        { human: '🏃‍♀️', robot: '🦿' }, // Running & Leg
+        { human: '🧘‍♀️', robot: '🤖' }  // Yoga & Robot
+    ];
+
+    const GENERAL_ORNAMENTS = ['✨', '❄️', '💻'];
+
+    // Resize handling
+    function resize() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width;
+        canvas.height = height;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    // 3D Point Class
+    class Point3D {
+        constructor(x, y, z) {
+            this.x = x;
+            this.y = y;
+            this.z = z;
+            this.baseX = x;
+            this.baseY = y;
+            this.baseZ = z;
+        }
+
+        rotateY(angle) {
+            const cos = Math.cos(angle);
+            const sin = Math.sin(angle);
+            const x = this.baseX * cos - this.baseZ * sin;
+            const z = this.baseZ * cos + this.baseX * sin;
+            this.x = x;
+            this.z = z;
+        }
+
+        project() {
+            const fov = 800;
+            const scale = fov / (fov + this.z + 450); 
+            const x2d = this.x * scale + width / 2;
+            const y2d = this.y * scale + height / 2 + 20; 
+            return { x: x2d, y: y2d, scale: scale };
+        }
+    }
+
+    // Initialize Tree Particles
+    function initTree() {
+        particles = [];
+        ornaments = [];
+        
+        for (let i = 0; i < PARTICLE_COUNT; i++) {
+            const p = i / PARTICLE_COUNT; 
+            const angle = p * Math.PI * 40; 
+            const radius = p * TREE_WIDTH; 
+            const y = -TREE_HEIGHT/2 + p * TREE_HEIGHT;
+            
+            const x = Math.cos(angle) * radius;
+            const z = Math.sin(angle) * radius;
+
+            // Tree Leaves (Data Points)
+            const fuzzyX = x + (Math.random() - 0.5) * 20;
+            const fuzzyY = y + (Math.random() - 0.5) * 20;
+            const fuzzyZ = z + (Math.random() - 0.5) * 20;
+
+            particles.push({
+                pos: new Point3D(fuzzyX, fuzzyY, fuzzyZ),
+                color: `hsl(${140 + Math.random() * 40}, ${70 + Math.random()*30}%, ${60 + Math.random() * 30}%)`, 
+                size: Math.random() * 2 + 1.5
+            });
+
+            // Ornaments Logic
+            if (Math.random() > 0.92) {
+                // Decide if it's a MoCap Pair or General Ornament
+                if (Math.random() > 0.4) {
+                    // Create a Motion Capture Pair (Human + Robot Shadow)
+                    const pair = MOCAP_PAIRS[Math.floor(Math.random() * MOCAP_PAIRS.length)];
+                    
+                    // Human Position
+                    const hX = x * 1.15;
+                    const hZ = z * 1.15;
+                    
+                    ornaments.push({
+                        pos: new Point3D(hX, y, hZ),
+                        type: pair.human,
+                        offset: Math.random() * 100,
+                        isMoCap: true,
+                        role: 'human'
+                    });
+
+                    // Robot Position (Slightly offset to look like it's following/shadowing)
+                    // We place it slightly "behind" in the rotation or just next to it
+                    const rX = hX + 15; 
+                    const rY = y + 5;
+                    const rZ = hZ + 15;
+
+                    ornaments.push({
+                        pos: new Point3D(rX, rY, rZ),
+                        type: pair.robot,
+                        offset: Math.random() * 100, // Same offset logic for sync
+                        isMoCap: true,
+                        role: 'robot'
+                    });
+
+                } else {
+                    // General Decoration
+                    const type = GENERAL_ORNAMENTS[Math.floor(Math.random() * GENERAL_ORNAMENTS.length)];
+                    ornaments.push({
+                        pos: new Point3D(x * 1.1, y, z * 1.1),
+                        type: type,
+                        offset: Math.random() * 100
+                    });
+                }
+            }
+        }
+
+        // Top Star
+        ornaments.push({
+            pos: new Point3D(0, -TREE_HEIGHT/2 - 30, 0),
+            type: '🌟',
+            isStar: true
+        });
+    }
+
+    class Heart {
+        constructor(x, y) {
+            this.x = x;
+            this.y = y;
+            this.vx = (Math.random() - 0.5) * 6;
+            this.vy = -Math.random() * 5 - 3;
+            this.alpha = 1;
+            this.size = Math.random() * 15 + 10;
+            this.char = Math.random() > 0.5 ? '❤️' : '💕';
+        }
+        update() {
+            this.x += this.vx;
+            this.y += this.vy;
+            this.vy += 0.1; // gravity
+            this.alpha -= 0.015;
+        }
+        draw(ctx) {
+            ctx.globalAlpha = this.alpha;
+            ctx.font = `${this.size}px Arial`;
+            ctx.fillText(this.char, this.x, this.y);
+            ctx.globalAlpha = 1;
+        }
+    }
+
+    let time = 0;
+    
+    function animate() {
+        ctx.fillStyle = '#050510'; 
+        ctx.fillRect(0, 0, width, height);
+
+        drawCyberGrid();
+
+        time += 0.01;
+        rotation += 0.004;
+        
+        const allItems = [];
+
+        // Leaves
+        particles.forEach(p => {
+            p.pos.rotateY(rotation);
+            const proj = p.pos.project();
+            allItems.push({
+                type: 'leaf',
+                z: p.pos.z,
+                x: proj.x,
+                y: proj.y,
+                scale: proj.scale,
+                color: p.color,
+                size: p.size
+            });
+        });
+
+        // Ornaments
+        ornaments.forEach(o => {
+            o.pos.rotateY(rotation);
+            const proj = o.pos.project();
+            const floatY = Math.sin(time * 2 + o.offset) * 4;
+            
+            allItems.push({
+                type: 'ornament',
+                z: o.pos.z,
+                x: proj.x,
+                y: proj.y + floatY * proj.scale,
+                scale: proj.scale,
+                char: o.type,
+                isStar: o.isStar,
+                isMoCap: o.isMoCap,
+                role: o.role
+            });
+        });
+
+        allItems.sort((a, b) => b.z - a.z);
+
+        allItems.forEach(item => {
+            if (item.type === 'leaf') {
+                ctx.beginPath();
+                ctx.fillStyle = item.color;
+                // Cyber glow
+                if (Math.random() > 0.99) {
+                     ctx.shadowBlur = 10 * item.scale;
+                     ctx.shadowColor = '#fff';
+                }
+                ctx.arc(item.x, item.y, item.size * item.scale, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.shadowBlur = 0;
+            } else if (item.type === 'ornament') {
+                const fontSize = item.isStar ? 45 : 22;
+                ctx.font = `${fontSize * item.scale}px Arial`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                
+                // Draw connection line for MoCap pairs if they are close in Z
+                // This is a bit tricky in 2D post-projection, so we simulate it with logic
+                // Instead, we draw a bounding box for the "Robot" items to show they are "Tracking"
+                
+                if (item.role === 'robot') {
+                     // Draw tracking box
+                     ctx.strokeStyle = 'rgba(0, 255, 255, 0.6)';
+                     ctx.lineWidth = 1.5 * item.scale;
+                     const boxSize = 28 * item.scale;
+                     
+                     // Dashed line effect
+                     ctx.setLineDash([2, 2]);
+                     ctx.strokeRect(item.x - boxSize/2, item.y - boxSize/2, boxSize, boxSize);
+                     ctx.setLineDash([]);
+                     
+                     // Tracking line to "Human" (Visual fake: just a small line pointing left/up)
+                     ctx.beginPath();
+                     ctx.moveTo(item.x, item.y);
+                     ctx.lineTo(item.x - 15 * item.scale, item.y - 10 * item.scale);
+                     ctx.strokeStyle = 'rgba(0, 255, 255, 0.3)';
+                     ctx.stroke();
+                }
+
+                ctx.fillText(item.char, item.x, item.y);
+            }
+        });
+
+        // Reflection
+        const grad = ctx.createRadialGradient(width/2, height/2 + 250, 10, width/2, height/2 + 250, 400);
+        grad.addColorStop(0, 'rgba(100, 200, 255, 0.08)');
+        grad.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, width, height);
+
+        // Hearts
+        for (let i = hearts.length - 1; i >= 0; i--) {
+            hearts[i].update();
+            hearts[i].draw(ctx);
+            if (hearts[i].alpha <= 0) hearts.splice(i, 1);
+        }
+
+        requestAnimationFrame(animate);
+    }
+
+    // Background Grid for "Simulation Room" feel
+    let gridOffset = 0;
+    function drawCyberGrid() {
+        ctx.strokeStyle = 'rgba(50, 100, 200, 0.15)';
+        ctx.lineWidth = 1;
+        gridOffset = (gridOffset + 0.2) % 40;
+        
+        // Perspective floor lines
+        const floorY = height/2 + 200;
+        
+        // Horizontal moving lines
+        for(let i=0; i<10; i++) {
+            const y = floorY + i * 40 + gridOffset;
+            if(y > height) continue;
+            ctx.beginPath();
+            ctx.moveTo(0, y);
+            ctx.lineTo(width, y);
+            ctx.stroke();
+        }
+        
+        // Vertical perspective lines
+        for(let i=-10; i<=10; i++) {
+            ctx.beginPath();
+            ctx.moveTo(width/2 + i * 100, floorY);
+            ctx.lineTo(width/2 + i * 400, height);
+            ctx.stroke();
+        }
+    }
+
+    window.addEventListener('click', (e) => {
+        // Prevent doubling hearts if touch also fired click
+        // Simple heuristic: if we just touched, ignore click
+        // But for simplicity, we allow both or trust browsers to handle synthetic clicks
+        // The main issue was touchstart preventing default.
+        if (e.target.tagName !== 'BUTTON' && !e.target.closest('button')) {
+             for(let i=0; i<8; i++) hearts.push(new Heart(e.clientX, e.clientY));
+             hearts.push(new Heart(width/2, height/2 - 200)); 
+        }
+    });
+
+    window.addEventListener('touchstart', (e) => {
+        // 重要修复：如果触摸的是按钮，允许默认行为（点击），否则阻止默认行为以生成爱心
+        if (e.target.tagName === 'BUTTON' || e.target.closest('button')) {
+            return;
+        }
+
+        e.preventDefault();
+        const touch = e.touches[0];
+        for(let i=0; i<8; i++) hearts.push(new Heart(touch.clientX, touch.clientY));
+    }, {passive: false});
+
+    // Card Toggle Logic
+    function toggleCard(show) {
+        const card = document.getElementById('card-container');
+        const btn = document.getElementById('reopen-btn');
+        
+        if (show) {
+            card.style.display = 'flex';
+            // Slight delay to allow display flex to apply before potentially animating opacity if we wanted
+            card.style.animation = 'fadeIn 0.5s ease-out';
+            btn.classList.remove('visible');
+        } else {
+            card.style.display = 'none';
+            btn.classList.add('visible');
+        }
+    }
+
+    initTree();
+    animate();
+
+</script>
+</body>
+</html>
